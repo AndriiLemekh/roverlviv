@@ -20,11 +20,11 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 `/api/health`; the first commit is on GitHub without AI attribution.
 
 ## Stage 1 — Database schema and seed data
-- [ ] Migration: tables, enums/checks, foreign keys, indexes (see Domain model in `CLAUDE.md`)
-- [ ] Trigger: create `profiles` row (role `user`) on sign-up
-- [ ] RLS enabled on all tables, no public policies
-- [ ] `seed.sql`: 2 bike types with tariffs, 12–15 real Lviv stations, 60–80 bikes, sample completed trips (30 days)
-- [ ] Apply via Supabase MCP; keep `supabase/` files identical to what was applied
+- [x] Migration: tables, enums/checks, foreign keys, indexes (see Domain model in `CLAUDE.md`)
+- [x] Trigger: create `profiles` row (role `user`) on sign-up
+- [x] RLS enabled on all tables, no public policies
+- [x] `seed.sql`: 2 bike types with tariffs, 12–15 real Lviv stations, 60–80 bikes, sample completed trips (30 days)
+- [x] Apply via Supabase MCP; keep `supabase/` files identical to what was applied
 
 **Done when:** tables and data are visible in the Supabase dashboard; the migration can be re-applied to an empty DB.
 
@@ -130,9 +130,10 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 
 ## Optional stages (do only if the user asks)
 
-### Stage A — Keep-alive
-- [ ] GitHub Actions workflow that calls `/api/health` (which touches the DB) weekly, so the free Supabase project
-      is not paused for inactivity
+### Stage A — Keep-alive (requested by the user: do it right after the Stage 11 deployment)
+- [ ] GitHub Actions workflow that calls `/api/health` (which touches the DB) twice a week, so the free Supabase
+      project is not paused for inactivity (pause happens after about 7 days, so weekly is too close to the limit)
+- [ ] Remind the user: GitHub disables scheduled workflows in public repos after 60 days without repo activity
 
 ### Stage B — Auto-refresh availability
 - [ ] Map and station page refetch availability every 30 s (polling, paused when the tab is hidden)

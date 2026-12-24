@@ -60,6 +60,16 @@ Coursework for the "Web Technologies and Web Design" course, Lviv Polytechnic Na
    - Client: http://localhost:5173
    - API: http://localhost:4000/api/health
 
+## Database
+
+The schema is in `supabase/migrations`, the demo data in `supabase/seed.sql`. To set up an empty Supabase project,
+open **SQL Editor** in the Supabase dashboard and run the files in this order:
+
+1. every file from `supabase/migrations`, oldest first;
+2. `supabase/seed.sql` (once: it expects empty tables).
+
+The seed adds 2 tariffs, 14 stations, 70 bikes, 3 demo users without passwords and 45 completed trips.
+
 ## Scripts (run from the root)
 
 | Command               | What it does                                    |
