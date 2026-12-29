@@ -57,10 +57,10 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** all seed stations appear on the map; clicking opens the station page with its bikes.
 
 ## Stage 5 — Tariffs, rules and cost calculator
-- [ ] `calculateTripCost` pure function + thorough unit tests (edge cases: 0 s, 59 s, exactly 1 day, multi-day, cap)
-- [ ] `POST /api/pricing/estimate`
-- [ ] `/pricing`: tariff cards (`PriceTag`), rental rules
-- [ ] `/calculator`: choose bike type and duration → cost breakdown
+- [x] `calculateTripCost` pure function + thorough unit tests (edge cases: 0 s, 59 s, exactly 1 day, multi-day, cap)
+- [x] `POST /api/pricing/estimate`
+- [x] `/pricing`: tariff cards (`PriceTag`), rental rules
+- [x] `/calculator`: choose bike type and duration → cost breakdown
 
 **Done when:** tests pass; calculator results match the formula in `CLAUDE.md`.
 

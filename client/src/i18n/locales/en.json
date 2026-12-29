@@ -101,6 +101,46 @@
     "classic": "Classic bike",
     "electric": "Electric bike"
   },
+  "units": {
+    "day": "d",
+    "hour": "h",
+    "minute": "min"
+  },
+  "pricing": {
+    "unlock": "Unlocking",
+    "perMinute": "Per minute",
+    "cap": "Maximum {{amount}} per day",
+    "capText": "After {{duration}} of riding, the price does not grow until the end of the day, and you can keep riding.",
+    "rulesTitle": "Rental rules",
+    "calculatorTitle": "How much will my trip cost?",
+    "openCalculator": "Open the calculator",
+    "rules": {
+      "reservation": "A reservation is free and holds the bike for 15 minutes. After that, it is cancelled automatically.",
+      "oneActive": "You can have only one active reservation or one active trip at a time.",
+      "minutes": "A started minute counts as a full one. The minimum is 1 minute.",
+      "day": "A day is 24 hours from the start of the trip, not until midnight.",
+      "cap": "The daily maximum limits the price, not the riding time. It is counted separately for each trip.",
+      "return": "End the trip at any active station that has a free dock.",
+      "malfunction": "If something is broken, stop riding and report the malfunction."
+    }
+  },
+  "calculator": {
+    "bikeType": "Bike type",
+    "duration": "Trip duration",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "calculate": "Calculate",
+    "result": "Trip cost",
+    "hint": "Choose the bike and the duration to see the cost."
+  },
+  "cost": {
+    "unlock": "Unlocking",
+    "fullDays": "Full days: {{count}}",
+    "time": "Time: {{duration}}",
+    "capApplied": "Daily maximum applied",
+    "total": "Total"
+  },
   "status": {
     "available": "Available",
     "reserved": "Reserved",
@@ -126,6 +166,8 @@
     "FORBIDDEN": "You do not have access to this action.",
     "NOT_FOUND": "Nothing was found.",
     "STATION_NOT_FOUND": "This station does not exist or is closed.",
+    "BIKE_TYPE_NOT_FOUND": "This bike type does not exist.",
+    "INVALID_DURATION": "Enter whole numbers: days 0–30, hours 0–23, minutes 0–59. A trip can be up to 30 days long.",
     "UNKNOWN": "Something went wrong. Please try again."
   }
 }

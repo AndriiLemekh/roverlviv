@@ -1,0 +1,24 @@
+const LOCALES = { en: 'en-GB', uk: 'uk-UA' };
+
+export function formatMoney(amount, language) {
+  const number = amount.toLocaleString(LOCALES[language], {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  return `${number}\u00a0₴`;
+}
+
+// 1560 -> "1 d 2 h"; `t` is the translation function.
+export function formatDuration(totalMinutes, t) {
+  const days = Math.floor(totalMinutes / 1440);
+  const hours = Math.floor((totalMinutes % 1440) / 60);
+  const minutes = totalMinutes % 60;
+
+  const parts = [];
+  if (days > 0) parts.push(`${days} ${t('units.day')}`);
+  if (hours > 0) parts.push(`${hours} ${t('units.hour')}`);
+  if (minutes > 0 || parts.length === 0) parts.push(`${minutes} ${t('units.minute')}`);
+
+  return parts.join(' ');
+}

@@ -1,4 +1,5 @@
 import { getData } from '../lib/database.js';
+import { HttpError } from '../lib/httpError.js';
 import { supabase } from '../lib/supabase.js';
 
 function toBikeType(row) {
@@ -16,4 +17,14 @@ function toBikeType(row) {
 export async function getBikeTypes() {
   const rows = getData(await supabase.from('bike_types').select('*').order('id'));
   return rows.map(toBikeType);
+}
+
+export async function getBikeTypeByCode(code) {
+  const row = getData(await supabase.from('bike_types').select('*').eq('code', code).maybeSingle());
+
+  if (!row) {
+    throw new HttpError(404, 'BIKE_TYPE_NOT_FOUND', `Bike type ${code} not found`);
+  }
+
+  return toBikeType(row);
 }
