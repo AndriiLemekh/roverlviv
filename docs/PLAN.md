@@ -65,10 +65,10 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** tests pass; calculator results match the formula in `CLAUDE.md`.
 
 ## Stage 6 — Authentication and account
-- [ ] `AuthContext` with Supabase session; register, login, logout pages with validation and error messages
-- [ ] `GET /api/me`; protected and admin-only route guards
-- [ ] `/account` page skeleton (profile info, active reservation/trip area)
-- [ ] Remind the user to make their account admin (setup guide, part H)
+- [x] `AuthContext` with Supabase session; register, login, logout pages with validation and error messages
+- [x] `GET /api/me`; protected and admin-only route guards
+- [x] `/account` page skeleton (profile info, active reservation/trip area)
+- [x] Remind the user to make their account admin (setup guide, part H)
 
 **Done when:** a user can register, log in, see `/account`, log out; guests are redirected from protected pages.
 

@@ -8,7 +8,10 @@
     "calculator": "Calculator",
     "report": "Report an issue",
     "login": "Log in",
-    "register": "Sign up"
+    "register": "Sign up",
+    "account": "Account",
+    "admin": "Admin",
+    "logout": "Log out"
   },
   "common": {
     "loading": "Loading…",
@@ -141,6 +144,32 @@
     "capApplied": "Daily maximum applied",
     "total": "Total"
   },
+  "auth": {
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordRepeat": "Repeat the password",
+    "createAccount": "Create an account",
+    "noAccount": "No account yet?",
+    "goToRegister": "Sign up",
+    "haveAccount": "Already have an account?",
+    "required": "Fill in this field.",
+    "invalidEmail": "Enter a valid email, for example name@example.com.",
+    "shortPassword": "The password must have at least 8 characters.",
+    "passwordsDiffer": "The passwords do not match."
+  },
+  "account": {
+    "profile": "Profile",
+    "role": "Role",
+    "roles": {
+      "user": "User",
+      "admin": "Administrator"
+    },
+    "active": "Active reservation or trip",
+    "nothingActive": "Nothing active right now",
+    "nothingActiveText": "Choose a station on the map to find a bike.",
+    "openMap": "Open the map"
+  },
   "status": {
     "available": "Available",
     "reserved": "Reserved",
@@ -168,6 +197,12 @@
     "STATION_NOT_FOUND": "This station does not exist or is closed.",
     "BIKE_TYPE_NOT_FOUND": "This bike type does not exist.",
     "INVALID_DURATION": "Enter whole numbers: days 0–30, hours 0–23, minutes 0–59. A trip can be up to 30 days long.",
+    "INVALID_CREDENTIALS": "Wrong email or password.",
+    "EMAIL_TAKEN": "An account with this email already exists. Try logging in.",
+    "INVALID_EMAIL": "This email address cannot be used.",
+    "WEAK_PASSWORD": "This password is too weak. Choose a longer or less common one.",
+    "TOO_MANY_REQUESTS": "Too many attempts. Wait a few minutes and try again.",
+    "PROFILE_NOT_FOUND": "Your profile was not found.",
     "UNKNOWN": "Something went wrong. Please try again."
   }
 }

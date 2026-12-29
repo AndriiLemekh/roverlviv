@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 import MainLayout from './layouts/MainLayout.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import CalculatorPage from './pages/CalculatorPage.jsx';
@@ -27,13 +28,20 @@ export default function App() {
         <Route path="/calculator" element={<CalculatorPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/account" element={<AccountPage />} />
-        <Route path="/trips" element={<TripsPage />} />
-        <Route path="/report" element={<ReportPage />} />
-        <Route path="/admin" element={<AdminStatsPage />} />
-        <Route path="/admin/stations" element={<AdminStationsPage />} />
-        <Route path="/admin/bikes" element={<AdminBikesPage />} />
-        <Route path="/admin/reports" element={<AdminReportsPage />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/trips" element={<TripsPage />} />
+          <Route path="/report" element={<ReportPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute role="admin" />}>
+          <Route path="/admin" element={<AdminStatsPage />} />
+          <Route path="/admin/stations" element={<AdminStationsPage />} />
+          <Route path="/admin/bikes" element={<AdminBikesPage />} />
+          <Route path="/admin/reports" element={<AdminReportsPage />} />
+        </Route>
+
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

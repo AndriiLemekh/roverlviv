@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router';
+import { useAuth } from '../hooks/useAuth.js';
 import Button from './Button.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
@@ -20,6 +21,48 @@ function getNavLinkClass({ isActive }) {
   return `rounded-lg px-3 py-2 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${colors}`;
 }
 
+function UserNavigation({ onNavigate }) {
+  const { t } = useTranslation();
+  const { user, profile, isLoading, signOut } = useAuth();
+
+  function handleSignOut() {
+    signOut();
+    onNavigate?.();
+  }
+
+  if (!user) {
+    // The saved session is still being read, so it is unknown which buttons to show.
+    if (isLoading) return null;
+
+    return (
+      <>
+        <Button to="/login" variant="secondary" onClick={onNavigate}>
+          {t('nav.login')}
+        </Button>
+        <Button to="/register" onClick={onNavigate}>
+          {t('nav.register')}
+        </Button>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {profile?.role === 'admin' && (
+        <NavLink to="/admin" onClick={onNavigate} className={getNavLinkClass}>
+          {t('nav.admin')}
+        </NavLink>
+      )}
+      <NavLink to="/account" onClick={onNavigate} className={getNavLinkClass}>
+        {t('nav.account')}
+      </NavLink>
+      <Button variant="secondary" onClick={handleSignOut}>
+        {t('nav.logout')}
+      </Button>
+    </>
+  );
+}
+
 function Navigation({ className, onNavigate }) {
   const { t } = useTranslation();
 
@@ -30,12 +73,7 @@ function Navigation({ className, onNavigate }) {
           {t(key)}
         </NavLink>
       ))}
-      <Button to="/login" variant="secondary" onClick={onNavigate}>
-        {t('nav.login')}
-      </Button>
-      <Button to="/register" onClick={onNavigate}>
-        {t('nav.register')}
-      </Button>
+      <UserNavigation onNavigate={onNavigate} />
     </nav>
   );
 }
