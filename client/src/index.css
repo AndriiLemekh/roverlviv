@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* In a layer, so that Tailwind utilities can override Leaflet styles (e.g. link colours in popups). */
+@import 'leaflet/dist/leaflet.css' layer(components);
 
 /* Class-based dark mode: `dark:` utilities apply when <html> has the `dark` class. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -10,4 +12,34 @@ html {
 
 html.dark {
   color-scheme: dark;
+}
+
+/* Leaflet draws its own popups and controls, so their dark theme is set here. */
+.dark .leaflet-container {
+  background: var(--color-slate-900);
+}
+
+/* Dark map: inverts the light tiles; hue-rotate brings the original hues back (parks stay green). */
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6);
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip,
+.dark .leaflet-bar a {
+  background: var(--color-slate-800);
+  color: var(--color-slate-100);
+}
+
+.dark .leaflet-bar a {
+  border-color: var(--color-slate-600);
+}
+
+.dark .leaflet-control-attribution {
+  background: rgb(15 23 42 / 80%);
+  color: var(--color-slate-300);
+}
+
+.dark .leaflet-control-attribution a {
+  color: var(--color-emerald-400);
 }

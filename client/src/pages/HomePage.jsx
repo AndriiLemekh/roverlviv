@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import Button from '../components/Button.jsx';
 import BikeIllustration from '../components/home/BikeIllustration.jsx';
-import CityStats from '../components/home/CityStats.jsx';
+import CityOverview from '../components/home/CityOverview.jsx';
 import HowItWorks from '../components/home/HowItWorks.jsx';
 
 export default function HomePage() {
@@ -25,10 +25,7 @@ export default function HomePage() {
         <BikeIllustration className="mx-auto w-full max-w-md" />
       </section>
 
-      <section>
-        <h2 className="mb-4 text-2xl font-bold">{t('home.statsTitle')}</h2>
-        <CityStats />
-      </section>
+      <CityOverview />
 
       <section>
         <h2 className="mb-4 text-2xl font-bold">{t('home.howItWorks')}</h2>

@@ -1,8 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { getStations } from '../../api/stations.js';
-import { useApi } from '../../hooks/useApi.js';
-import ErrorMessage from '../ErrorMessage.jsx';
-import Spinner from '../Spinner.jsx';
+import { countAvailable } from '../../lib/stations.js';
 
 function StatCard({ value, label }) {
   return (
@@ -14,15 +11,11 @@ function StatCard({ value, label }) {
 }
 
 function countBikes(stations, type) {
-  return stations.reduce((sum, station) => sum + station.availableBikes[type], 0);
+  return stations.reduce((sum, station) => sum + countAvailable(station, type), 0);
 }
 
-export default function CityStats() {
+export default function CityStats({ stations }) {
   const { t } = useTranslation();
-  const { data: stations, error, isLoading } = useApi(getStations);
-
-  if (isLoading) return <Spinner />;
-  if (error) return <ErrorMessage error={error} />;
 
   return (
     <div className="grid gap-4 sm:grid-cols-3">

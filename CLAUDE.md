@@ -17,7 +17,8 @@
 ## Tech stack (fixed — ask before changing or adding libraries)
 - **Client:** React (latest stable) + Vite, plain JavaScript (JSX), no TypeScript. React Router.
 - **Styling:** Tailwind CSS, class-based dark mode (`dark` class on `<html>`), mobile-first responsive.
-- **Map:** Leaflet + react-leaflet. Light tiles: OpenStreetMap. Dark tiles: CARTO Dark Matter. Keep attribution.
+- **Map:** Leaflet + react-leaflet. OpenStreetMap tiles; the dark theme inverts them with a CSS filter
+  (CARTO Dark Matter now requires an API key). Keep attribution.
 - **i18n:** i18next + react-i18next. Languages: `en` (default) and `uk`. Choice persisted in localStorage.
 - **Charts:** Recharts (admin statistics only).
 - **Auth on client:** `@supabase/supabase-js` is used on the client ONLY for sign up / sign in / sign out / session.
@@ -141,7 +142,7 @@ Protected routes redirect guests to `/login`; admin routes require role `admin`.
 ## UI rules
 - Every user-visible string goes through i18n keys; always fill BOTH `en.json` and `uk.json`. No hardcoded text.
 - Light and dark themes: default = system preference, toggle in the header, saved in localStorage. Every component
-  must look correct in both (`dark:` classes). The map switches tile layers with the theme.
+  must look correct in both (`dark:` classes). The map darkens its tiles with the theme.
 - Use Flexbox and CSS Grid deliberately (e.g. Grid for card lists/admin dashboard, Flexbox for header/toolbars).
 - Mobile-first and responsive down to 360 px width. Accessible basics: labels, alt text, focus states, contrast.
 - Dates shown in the Europe/Kyiv time zone, format `DD.MM.YYYY HH:mm`. Money in UAH (₴), 2 decimals.

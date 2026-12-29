@@ -55,7 +55,8 @@
     },
     "ctaTitle": "Ready to ride?",
     "ctaText": "Create an account and take your first bike today.",
-    "ctaButton": "Create an account"
+    "ctaButton": "Create an account",
+    "topStations": "Where to get a bike"
   },
   "pages": {
     "map": "Station map",
@@ -73,6 +74,32 @@
     "adminReports": "Malfunction reports",
     "notFound": "Page not found",
     "notFoundText": "The page may have been moved, or the address is wrong."
+  },
+  "bikeTypes": {
+    "all": "All bikes",
+    "classic": "Classic",
+    "electric": "Electric",
+    "filterLabel": "Bike type"
+  },
+  "station": {
+    "freeDocks": "Free docks",
+    "open": "Open station",
+    "markerTitle": "{{name}}: bikes available — {{count}}",
+    "bikes": "Bikes at this station",
+    "noBikes": "There are no bikes here right now",
+    "noBikesText": "Choose another station on the map.",
+    "backToMap": "Back to the map",
+    "battery": "Battery: {{level}}%"
+  },
+  "map": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "noStations": "No stations with such bikes",
+    "noStationsText": "Try another bike type."
+  },
+  "bike": {
+    "classic": "Classic bike",
+    "electric": "Electric bike"
   },
   "status": {
     "available": "Available",

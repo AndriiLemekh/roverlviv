@@ -49,10 +49,10 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** all routes open; theme and language switch everywhere and persist after reload; mobile layout works.
 
 ## Stage 4 — Station map and station page
-- [ ] `StationMap` component (react-leaflet), centered on Lviv, markers coloured by availability, theme-aware tiles
-- [ ] `StationCard` component (used in map sidebar/list, home, and later nearest list and admin)
-- [ ] `/map`: map + list with filter by bike type
-- [ ] `/stations/:id`: station info, mini map, list of bikes with `BikeCard` and `StatusBadge`
+- [x] `StationMap` component (react-leaflet), centered on Lviv, markers coloured by availability, theme-aware tiles
+- [x] `StationCard` component (used in map sidebar/list, home, and later nearest list and admin)
+- [x] `/map`: map + list with filter by bike type
+- [x] `/stations/:id`: station info, mini map, list of bikes with `BikeCard` and `StatusBadge`
 
 **Done when:** all seed stations appear on the map; clicking opens the station page with its bikes.
 
