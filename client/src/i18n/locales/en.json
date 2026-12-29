@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "main": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "map": "Map",
+    "pricing": "Pricing",
+    "calculator": "Calculator",
+    "report": "Report an issue",
+    "login": "Log in",
+    "register": "Sign up"
+  },
+  "common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "language": "Language",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "goHome": "Go to the home page",
+    "underConstructionTitle": "This page is under construction",
+    "underConstructionText": "It will be available soon."
+  },
+  "footer": {
+    "about": "City bike rental in Lviv",
+    "coursework": "Coursework, Lviv Polytechnic National University"
+  },
+  "home": {
+    "title": "Explore Lviv by bike",
+    "subtitle": "Pick up a classic or electric bike at one station and return it at any other. Pay only for the minutes you ride.",
+    "openMap": "Open the map",
+    "viewPricing": "View pricing",
+    "illustration": "A green city bike",
+    "statsTitle": "In the city right now",
+    "stations": "Stations",
+    "classicBikes": "Classic bikes available",
+    "electricBikes": "Electric bikes available",
+    "howItWorks": "How it works",
+    "steps": {
+      "find": {
+        "title": "Find a station",
+        "text": "Open the map and choose a station that has free bikes."
+      },
+      "reserve": {
+        "title": "Reserve a bike",
+        "text": "We hold the bike for you for 15 minutes, free of charge."
+      },
+      "ride": {
+        "title": "Ride",
+        "text": "Start the trip and see its time and cost in your account."
+      },
+      "return": {
+        "title": "Return it anywhere",
+        "text": "End the trip at any station that has a free dock."
+      }
+    },
+    "ctaTitle": "Ready to ride?",
+    "ctaText": "Create an account and take your first bike today.",
+    "ctaButton": "Create an account"
+  },
+  "pages": {
+    "map": "Station map",
+    "station": "Station",
+    "pricing": "Pricing and rules",
+    "calculator": "Cost calculator",
+    "login": "Log in",
+    "register": "Sign up",
+    "account": "My account",
+    "trips": "Trip history",
+    "report": "Report a malfunction",
+    "adminStats": "Statistics",
+    "adminStations": "Manage stations",
+    "adminBikes": "Manage bikes",
+    "adminReports": "Malfunction reports",
+    "notFound": "Page not found",
+    "notFoundText": "The page may have been moved, or the address is wrong."
+  },
+  "status": {
+    "available": "Available",
+    "reserved": "Reserved",
+    "in_use": "In use",
+    "maintenance": "Maintenance",
+    "active": "Active",
+    "converted": "Trip started",
+    "cancelled": "Cancelled",
+    "expired": "Expired",
+    "completed": "Completed",
+    "new": "New",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "rejected": "Rejected"
+  },
+  "errors": {
+    "NETWORK_ERROR": "Cannot reach the server. Check your connection and try again.",
+    "DATABASE_ERROR": "The data is temporarily unavailable. Please try again later.",
+    "INTERNAL_ERROR": "Something went wrong on the server. Please try again later.",
+    "BAD_REQUEST": "The request is invalid.",
+    "VALIDATION_ERROR": "Some of the data is invalid. Check it and try again.",
+    "UNAUTHORIZED": "Please log in to continue.",
+    "FORBIDDEN": "You do not have access to this action.",
+    "NOT_FOUND": "Nothing was found.",
+    "STATION_NOT_FOUND": "This station does not exist or is closed.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  }
+}

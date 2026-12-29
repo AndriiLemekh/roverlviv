@@ -2,3 +2,12 @@
 
 /* Class-based dark mode: `dark:` utilities apply when <html> has the `dark` class. */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Native controls (scrollbars, inputs) follow the theme too. */
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}

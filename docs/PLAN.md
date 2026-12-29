@@ -38,13 +38,13 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** public endpoints return seed data; protected test route returns 401 without a token.
 
 ## Stage 3 — Frontend skeleton
-- [ ] `MainLayout`: responsive header with navigation, mobile menu, footer
-- [ ] `ThemeContext` + theme toggle (system default, saved choice)
-- [ ] i18n setup (`en` default, `uk`), language switcher, all texts via keys
-- [ ] Routes for every page in `CLAUDE.md` (placeholders allowed), 404 page
-- [ ] Base reusable components: `Button`, `Modal`, `StatusBadge`, `Spinner`, `EmptyState`
-- [ ] API client (`src/api`) with base URL and auth header support
-- [ ] Home page with real content (hero, how it works, CTA)
+- [x] `MainLayout`: responsive header with navigation, mobile menu, footer
+- [x] `ThemeContext` + theme toggle (system default, saved choice)
+- [x] i18n setup (`en` default, `uk`), language switcher, all texts via keys
+- [x] Routes for every page in `CLAUDE.md` (placeholders allowed), 404 page
+- [x] Base reusable components: `Button`, `Modal`, `StatusBadge`, `Spinner`, `EmptyState`
+- [x] API client (`src/api`) with base URL and auth header support
+- [x] Home page with real content (hero, how it works, CTA)
 
 **Done when:** all routes open; theme and language switch everywhere and persist after reload; mobile layout works.
 
