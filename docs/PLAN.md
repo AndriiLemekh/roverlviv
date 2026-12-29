@@ -29,11 +29,11 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** tables and data are visible in the Supabase dashboard; the migration can be re-applied to an empty DB.
 
 ## Stage 2 — Backend core
-- [ ] Supabase admin client, config module
-- [ ] `requireAuth`, `requireRole('admin')` middleware
-- [ ] Routes/controllers/services structure; zod validation; consistent error format
-- [ ] Public endpoints: `/stations`, `/stations/:id`, `/bike-types`
-- [ ] API tests for the public endpoints
+- [x] Supabase admin client, config module
+- [x] `requireAuth`, `requireRole('admin')` middleware
+- [x] Routes/controllers/services structure; zod validation; consistent error format
+- [x] Public endpoints: `/stations`, `/stations/:id`, `/bike-types`
+- [x] API tests for the public endpoints
 
 **Done when:** public endpoints return seed data; protected test route returns 401 without a token.
 

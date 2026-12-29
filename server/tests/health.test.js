@@ -25,3 +25,15 @@ describe('unknown routes', () => {
     });
   });
 });
+
+describe('malformed JSON body', () => {
+  it('returns 400 BAD_REQUEST', async () => {
+    const res = await request(app)
+      .post('/api/health')
+      .set('Content-Type', 'application/json')
+      .send('{ broken');
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('BAD_REQUEST');
+  });
+});
