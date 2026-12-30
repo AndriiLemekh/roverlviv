@@ -1,6 +1,7 @@
 import { getData } from '../lib/database.js';
 import { HttpError } from '../lib/httpError.js';
 import { supabase } from '../lib/supabase.js';
+import { expireReservations } from './expiration.service.js';
 
 // Loads each station together with its bikes and the type code of every bike.
 const STATION_WITH_BIKES = '*, bikes(id, code, status, battery_level, bike_types(code))';
@@ -38,6 +39,8 @@ function toStation(row, bikes) {
 }
 
 export async function getActiveStations() {
+  await expireReservations();
+
   const rows = getData(
     await supabase.from('stations').select(STATION_WITH_BIKES).eq('is_active', true).order('id'),
   );
@@ -46,6 +49,8 @@ export async function getActiveStations() {
 }
 
 export async function getStationById(id) {
+  await expireReservations();
+
   const row = getData(
     await supabase
       .from('stations')

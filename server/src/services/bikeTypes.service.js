@@ -2,7 +2,7 @@ import { getData } from '../lib/database.js';
 import { HttpError } from '../lib/httpError.js';
 import { supabase } from '../lib/supabase.js';
 
-function toBikeType(row) {
+export function toBikeType(row) {
   return {
     id: row.id,
     code: row.code,

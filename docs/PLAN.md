@@ -73,11 +73,11 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** a user can register, log in, see `/account`, log out; guests are redirected from protected pages.
 
 ## Stage 7 — Reservations and trips (core logic)
-- [ ] Services: reserve, cancel, lazy expiration, start trip (with or without reservation), end trip
-- [ ] Rules: state machine, one active item per user, conditional updates, `STATION_FULL`
-- [ ] Endpoints: `/me/active`, `/reservations`, `/trips/start`, `/trips/:id/end`
-- [ ] Unit tests for the rules + API tests for main flows and conflicts
-- [ ] UI: reserve button on bikes, `/account` shows countdown timer, start trip, live trip timer and running cost,
+- [x] Services: reserve, cancel, lazy expiration, start trip (with or without reservation), end trip
+- [x] Rules: state machine, one active item per user, conditional updates, `STATION_FULL`
+- [x] Endpoints: `/me/active`, `/reservations`, `/trips/start`, `/trips/:id/end`
+- [x] Unit tests for the rules + API tests for main flows and conflicts
+- [x] UI: reserve button on bikes, `/account` shows countdown timer, start trip, live trip timer and running cost,
       end trip by choosing a station, result modal with cost breakdown
 
 **Done when:** full flow reserve → start → end works; expired reservations free the bike; conflicts show clear errors.

@@ -6,6 +6,7 @@ import { countAvailableBikes } from '../src/services/stations.service.js';
 import { fakeQuery } from './helpers/fakeQuery.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('../src/services/expiration.service.js', () => ({ expireReservations: vi.fn() }));
 
 const app = createApp();
 

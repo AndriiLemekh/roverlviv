@@ -22,3 +22,14 @@ export function formatDuration(totalMinutes, t) {
 
   return parts.join(' ');
 }
+
+// 75 -> "1:15", 3675 -> "1:01:15"
+export function formatClock(totalSeconds) {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = String(totalSeconds % 60).padStart(2, '0');
+
+  return hours > 0
+    ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}`
+    : `${minutes}:${seconds}`;
+}

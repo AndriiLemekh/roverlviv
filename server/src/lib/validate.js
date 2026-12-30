@@ -5,6 +5,10 @@ export const idParamsSchema = z.object({
   id: z.coerce.number().int().positive(),
 });
 
+export const bikeIdBodySchema = z.object({
+  bikeId: z.number().int().positive(),
+});
+
 export function validate(schema, input) {
   const result = schema.safeParse(input);
 

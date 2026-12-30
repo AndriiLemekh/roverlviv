@@ -170,6 +170,21 @@
     "nothingActiveText": "Choose a station on the map to find a bike.",
     "openMap": "Open the map"
   },
+  "rental": {
+    "reserve": "Reserve",
+    "startTrip": "Start the trip",
+    "cancelReservation": "Cancel the reservation",
+    "reservedFor": "The bike is reserved for you for",
+    "takeAt": "Pick it up at {{station}}, {{address}}",
+    "tripTime": "Trip time",
+    "currentCost": "Cost so far",
+    "startedAt": "Started at {{station}}",
+    "endStation": "Where are you leaving the bike?",
+    "chooseStation": "Choose a station",
+    "stationOption": "{{name}} (free docks: {{docks}})",
+    "endTrip": "End the trip",
+    "tripFinished": "The trip is finished"
+  },
   "status": {
     "available": "Available",
     "reserved": "Reserved",
@@ -203,6 +218,12 @@
     "WEAK_PASSWORD": "This password is too weak. Choose a longer or less common one.",
     "TOO_MANY_REQUESTS": "Too many attempts. Wait a few minutes and try again.",
     "PROFILE_NOT_FOUND": "Your profile was not found.",
+    "BIKE_NOT_FOUND": "This bike does not exist.",
+    "BIKE_NOT_AVAILABLE": "This bike is no longer available. Choose another one.",
+    "ALREADY_ACTIVE": "You already have an active reservation or trip. Open your account to see it.",
+    "RESERVATION_NOT_ACTIVE": "This reservation is no longer active.",
+    "TRIP_NOT_ACTIVE": "This trip has already ended.",
+    "STATION_FULL": "This station has no free docks or is closed. Choose another one.",
     "UNKNOWN": "Something went wrong. Please try again."
   }
 }
