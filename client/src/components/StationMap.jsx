@@ -1,6 +1,15 @@
+import { useEffect } from 'react';
 import { divIcon } from 'leaflet';
 import { useTranslation } from 'react-i18next';
-import { MapContainer, Marker, Popup, TileLayer, ZoomControl } from 'react-leaflet';
+import {
+  MapContainer,
+  Marker,
+  Popup,
+  TileLayer,
+  useMap,
+  useMapEvents,
+  ZoomControl,
+} from 'react-leaflet';
 import { useLocalizedName } from '../hooks/useLocalizedName.js';
 import { countAvailable } from '../lib/stations.js';
 import Button from './Button.jsx';
@@ -26,12 +35,42 @@ function createMarkerIcon(count) {
   });
 }
 
+const POINT_ICON = divIcon({
+  className: '',
+  iconSize: [24, 24],
+  html: '<span class="block size-6 rounded-full border-4 border-white bg-blue-600 shadow-md ring-2 ring-blue-600"></span>',
+});
+
+// The point of a nearest station search. A click on the map moves it.
+function SearchPoint({ point, stations, onChange }) {
+  const { t } = useTranslation();
+  const map = useMap();
+
+  useMapEvents({
+    click: (event) => {
+      const { lat, lng } = event.latlng.wrap();
+      onChange({ lat, lng });
+    },
+  });
+
+  useEffect(() => {
+    const positions = [point, ...stations].map(({ lat, lng }) => [lat, lng]);
+    map.fitBounds(positions, { padding: [40, 40], maxZoom: 16 });
+  }, [map, point, stations]);
+
+  const title = t('map.point');
+  return <Marker key={title} position={point} icon={POINT_ICON} title={title} />;
+}
+
+// With `point`, the map shows it and calls `onPointChange` after a click.
 export default function StationMap({
   stations,
   bikeType = 'all',
   center = LVIV_CENTER,
   zoom = 12,
   hasPopups = true,
+  point = null,
+  onPointChange,
   className = '',
 }) {
   const { t, i18n } = useTranslation();
@@ -75,6 +114,8 @@ export default function StationMap({
           </Marker>
         );
       })}
+
+      {point && <SearchPoint point={point} stations={stations} onChange={onPointChange} />}
     </MapContainer>
   );
 }

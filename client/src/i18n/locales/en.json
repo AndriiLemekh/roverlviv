@@ -98,7 +98,13 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "noStations": "No stations with such bikes",
-    "noStationsText": "Try another bike type."
+    "noStationsText": "Try another bike type.",
+    "findNearest": "Find nearest",
+    "locating": "Finding your location…",
+    "showAll": "Show all stations",
+    "point": "Your point",
+    "pointHint": "These are the nearest stations with available bikes, measured in a straight line. Click the map to move the point.",
+    "privacy": "Your location is used only to find stations and is not saved."
   },
   "bike": {
     "classic": "Classic bike",
@@ -107,7 +113,9 @@
   "units": {
     "day": "d",
     "hour": "h",
-    "minute": "min"
+    "minute": "min",
+    "metre": "m",
+    "kilometre": "km"
   },
   "pricing": {
     "unlock": "Unlocking",
@@ -264,6 +272,8 @@
     "RESERVATION_NOT_ACTIVE": "This reservation is no longer active.",
     "TRIP_NOT_ACTIVE": "This trip has already ended.",
     "STATION_FULL": "This station has no free docks or is closed. Choose another one.",
+    "LOCATION_DENIED": "Access to your location is denied. Click the map to choose a point yourself.",
+    "LOCATION_UNAVAILABLE": "Your location could not be found. Click the map to choose a point yourself.",
     "UNKNOWN": "Something went wrong. Please try again."
   }
 }

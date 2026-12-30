@@ -89,9 +89,9 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** completed trips appear in history; a report can be submitted and its status is visible.
 
 ## Stage 9 — Nearest station (geolocation)
-- [ ] `haversineDistance` + `findNearestStations` services with tests
-- [ ] `GET /api/stations/nearest`
-- [ ] UI on `/map`: "Find nearest" via browser Geolocation API; fallback: click on the map to set a point
+- [x] `haversineDistance` + `findNearestStations` services with tests
+- [x] `GET /api/stations/nearest`
+- [x] UI on `/map`: "Find nearest" via browser Geolocation API; fallback: click on the map to set a point
       (default Lviv centre); show 3 nearest stations as `StationCard`s with distances; handle denied permission
 
 **Done when:** nearest stations are correct for several test points; denying location still lets the user pick a point.

@@ -47,3 +47,12 @@ const dateTimeFormat = new Intl.DateTimeFormat('uk-UA', {
 export function formatDateTime(isoDate) {
   return dateTimeFormat.format(new Date(isoDate)).replace(',', '');
 }
+
+// 0.6463 -> "650 m", 1.23 -> "1.2 km"
+export function formatDistance(kilometres, t, language) {
+  const metres = Math.round(kilometres * 100) * 10;
+  if (metres < 1000) return `${metres} ${t('units.metre')}`;
+
+  const number = kilometres.toLocaleString(LOCALES[language], { maximumFractionDigits: 1 });
+  return `${number} ${t('units.kilometre')}`;
+}
