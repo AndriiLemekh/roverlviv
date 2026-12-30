@@ -33,3 +33,17 @@ export function formatClock(totalSeconds) {
     ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}`
     : `${minutes}:${seconds}`;
 }
+
+const dateTimeFormat = new Intl.DateTimeFormat('uk-UA', {
+  timeZone: 'Europe/Kyiv',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
+// "2026-12-29T15:42:14Z" -> "29.12.2026 17:42" (Kyiv time on any device)
+export function formatDateTime(isoDate) {
+  return dateTimeFormat.format(new Date(isoDate)).replace(',', '');
+}

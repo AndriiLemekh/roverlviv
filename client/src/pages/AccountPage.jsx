@@ -38,6 +38,9 @@ export default function AccountPage() {
               <ProfileRow label={t('account.role')} value={t(`account.roles.${profile.role}`)} />
             </dl>
           )}
+          <Button to="/trips" variant="secondary">
+            {t('pages.trips')}
+          </Button>
           <Button variant="secondary" onClick={signOut}>
             {t('nav.logout')}
           </Button>

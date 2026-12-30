@@ -5,7 +5,7 @@
 const UNIQUE_ACTIVE_TABLES = ['reservations', 'trips'];
 
 export function createFakeDatabase({ stations, bikes }) {
-  const tables = { stations, bikes, reservations: [], trips: [] };
+  const tables = { stations, bikes, reservations: [], trips: [], malfunction_reports: [] };
   const failingInserts = new Set();
 
   function withRelations(tableName, row) {
@@ -19,6 +19,8 @@ export function createFakeDatabase({ stations, bikes }) {
       ...row,
       bikes: tables.bikes.find((bike) => bike.id === row.bike_id),
       station: findStation(row.station_id ?? row.start_station_id),
+      start_station: findStation(row.start_station_id),
+      end_station: findStation(row.end_station_id),
     };
   }
 
@@ -31,7 +33,13 @@ export function createFakeDatabase({ stations, bikes }) {
       table.some((row) => row.status === 'active' && row.user_id === values.user_id);
     if (isDuplicate) return { data: null, error: { code: '23505', message: 'duplicate key' } };
 
-    const row = { id: table.length + 1, status: 'active', ...values };
+    const row = {
+      id: table.length + 1,
+      status: tableName === 'malfunction_reports' ? 'new' : 'active',
+      admin_comment: null,
+      created_at: new Date().toISOString(),
+      ...values,
+    };
     table.push(row);
     return { data: row, error: null };
   }
@@ -41,6 +49,8 @@ export function createFakeDatabase({ stations, bikes }) {
     let changes = null;
     let newValues = null;
     let isSingle = false;
+    let sorting = null;
+    let limits = null;
 
     function run() {
       if (newValues) return insertRow(tableName, newValues);
@@ -48,8 +58,10 @@ export function createFakeDatabase({ stations, bikes }) {
       const rows = tables[tableName].filter((row) => filters.every((matches) => matches(row)));
       if (changes) rows.forEach((row) => Object.assign(row, changes));
 
-      const data = rows.map((row) => withRelations(tableName, row));
-      return { data: isSingle ? (data[0] ?? null) : data, error: null };
+      if (sorting) rows.sort(sorting);
+      const page = limits ? rows.slice(limits.from, limits.to + 1) : rows;
+      const data = page.map((row) => withRelations(tableName, row));
+      return { data: isSingle ? (data[0] ?? null) : data, error: null, count: rows.length };
     }
 
     const query = {
@@ -59,6 +71,12 @@ export function createFakeDatabase({ stations, bikes }) {
       eq: (column, value) => (filters.push((row) => row[column] === value), query),
       lt: (column, value) => (filters.push((row) => row[column] < value), query),
       in: (column, values) => (filters.push((row) => values.includes(row[column])), query),
+      order: (column, { ascending = true } = {}) => {
+        const direction = ascending ? 1 : -1;
+        sorting = (a, b) => (a[column] < b[column] ? -direction : direction);
+        return query;
+      },
+      range: (from, to) => ((limits = { from, to }), query),
       single: () => ((isSingle = true), query),
       maybeSingle: () => ((isSingle = true), query),
       then: (resolve, reject) => Promise.resolve().then(run).then(resolve, reject),

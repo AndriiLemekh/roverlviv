@@ -21,3 +21,13 @@ export async function getRentableBike(bikeId) {
 
   return bike;
 }
+
+export async function getBikeByCode(code) {
+  const bike = getData(await supabase.from('bikes').select('id').eq('code', code).maybeSingle());
+
+  if (!bike) {
+    throw new HttpError(404, 'BIKE_NOT_FOUND', `Bike ${code} not found`);
+  }
+
+  return bike;
+}

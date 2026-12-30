@@ -7,10 +7,10 @@ import Spinner from './Spinner.jsx';
 // It only hides pages: the data itself is protected by the server.
 export default function ProtectedRoute({ role }) {
   const { user, profile, profileError, isLoading } = useAuth();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   if (isLoading) return <Spinner />;
-  if (!user) return <Navigate to="/login" replace state={{ from: pathname }} />;
+  if (!user) return <Navigate to="/login" replace state={{ from: pathname + search }} />;
 
   if (role && profile?.role !== role) {
     return <ErrorMessage error={profileError ?? { code: 'FORBIDDEN' }} />;

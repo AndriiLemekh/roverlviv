@@ -183,7 +183,47 @@
     "chooseStation": "Обери станцію",
     "stationOption": "{{name}} (вільних місць: {{docks}})",
     "endTrip": "Завершити поїздку",
-    "tripFinished": "Поїздку завершено"
+    "tripFinished": "Поїздку завершено",
+    "reportProblem": "Повідомити про несправність"
+  },
+  "pagination": {
+    "label": "Сторінки",
+    "previous": "Назад",
+    "next": "Далі",
+    "page": "Сторінка {{page}} з {{totalPages}}"
+  },
+  "trips": {
+    "date": "Дата",
+    "bike": "Велосипед",
+    "from": "Звідки",
+    "to": "Куди",
+    "duration": "Тривалість",
+    "cost": "Вартість",
+    "total": "Завершених поїздок: {{total}}",
+    "empty": "Завершених поїздок ще немає",
+    "emptyText": "Твої поїздки з'являться тут, коли ти їх завершиш."
+  },
+  "report": {
+    "bikeCode": "Номер велосипеда",
+    "category": "Що зламалося?",
+    "chooseCategory": "Обери категорію",
+    "categories": {
+      "brakes": "Гальма",
+      "chain": "Ланцюг",
+      "tire": "Колесо",
+      "battery": "Батарея",
+      "lights": "Світло",
+      "other": "Інше"
+    },
+    "description": "Опис",
+    "send": "Надіслати",
+    "sent": "Дякуємо! Звіт надіслано.",
+    "mine": "Мої звіти",
+    "empty": "Звітів ще немає",
+    "adminComment": "Адміністратор:",
+    "bikeRequired": "Введи номер, написаний на велосипеді, наприклад RL-0001.",
+    "categoryRequired": "Обери категорію.",
+    "shortDescription": "Опиши проблему щонайменше 10 символами."
   },
   "status": {
     "available": "Доступний",

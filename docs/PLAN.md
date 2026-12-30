@@ -83,8 +83,8 @@ Tick checkboxes when a stage is confirmed by the user. Rules and details are in 
 **Done when:** full flow reserve → start → end works; expired reservations free the bike; conflicts show clear errors.
 
 ## Stage 8 — Trip history and malfunction reports
-- [ ] `GET /api/trips` with pagination; `/trips` page (table on desktop, cards on mobile)
-- [ ] `POST /api/reports`, `GET /api/reports/mine`; `/report` form (bike, category, description) + my reports list
+- [x] `GET /api/trips` with pagination; `/trips` page (table on desktop, cards on mobile)
+- [x] `POST /api/reports`, `GET /api/reports/mine`; `/report` form (bike, category, description) + my reports list
 
 **Done when:** completed trips appear in history; a report can be submitted and its status is visible.
 

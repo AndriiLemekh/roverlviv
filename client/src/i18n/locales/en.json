@@ -183,7 +183,47 @@
     "chooseStation": "Choose a station",
     "stationOption": "{{name}} (free docks: {{docks}})",
     "endTrip": "End the trip",
-    "tripFinished": "The trip is finished"
+    "tripFinished": "The trip is finished",
+    "reportProblem": "Report a malfunction"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{totalPages}}"
+  },
+  "trips": {
+    "date": "Date",
+    "bike": "Bike",
+    "from": "From",
+    "to": "To",
+    "duration": "Duration",
+    "cost": "Cost",
+    "total": "Completed trips: {{total}}",
+    "empty": "No completed trips yet",
+    "emptyText": "Your trips will appear here after you finish them."
+  },
+  "report": {
+    "bikeCode": "Bike number",
+    "category": "What is broken?",
+    "chooseCategory": "Choose a category",
+    "categories": {
+      "brakes": "Brakes",
+      "chain": "Chain",
+      "tire": "Tire",
+      "battery": "Battery",
+      "lights": "Lights",
+      "other": "Other"
+    },
+    "description": "Description",
+    "send": "Send the report",
+    "sent": "Thank you! The report has been sent.",
+    "mine": "My reports",
+    "empty": "No reports yet",
+    "adminComment": "Administrator:",
+    "bikeRequired": "Enter the number written on the bike, for example RL-0001.",
+    "categoryRequired": "Choose a category.",
+    "shortDescription": "Describe the problem in at least 10 characters."
   },
   "status": {
     "available": "Available",

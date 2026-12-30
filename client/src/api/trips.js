@@ -7,3 +7,7 @@ export function startTrip(bikeId) {
 export function endTrip(id, stationId) {
   return apiRequest(`/trips/${id}/end`, { method: 'POST', body: { stationId } });
 }
+
+export function getTrips(page) {
+  return apiRequest(`/trips?page=${page}`);
+}

@@ -3,6 +3,7 @@ import { useLocalizedName } from '../../hooks/useLocalizedName.js';
 import { useSecondsTimer } from '../../hooks/useSecondsTimer.js';
 import { formatClock } from '../../lib/formatters.js';
 import BikeCard from '../BikeCard.jsx';
+import Button from '../Button.jsx';
 import PriceTag from '../PriceTag.jsx';
 import EndTripForm from './EndTripForm.jsx';
 
@@ -37,7 +38,11 @@ export default function TripPanel({ trip, onEnded }) {
         </p>
       </div>
 
-      <BikeCard bike={{ ...trip.bike, status: 'in_use' }} />
+      <BikeCard bike={{ ...trip.bike, status: 'in_use' }}>
+        <Button variant="secondary" to={`/report?bike=${trip.bike.code}`}>
+          {t('rental.reportProblem')}
+        </Button>
+      </BikeCard>
       <EndTripForm tripId={trip.id} onEnded={onEnded} />
     </div>
   );
